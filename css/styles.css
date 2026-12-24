@@ -389,10 +389,18 @@ li + li {
     margin-top: 8px;
   }
 
+  .resume-one-page .summary a,
+  .resume-one-page .competencies a {
+    color: var(--accent);
+    text-decoration: underline;
+  }
+
+  .resume-one-page .competencies,
   .resume-one-page .job ul {
     margin-top: 4px;
   }
 
+  .resume-one-page .competencies li + li,
   .resume-one-page .job li + li {
     margin-top: 3px;
   }

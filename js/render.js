@@ -31,12 +31,21 @@ function renderHighlight(item) {
   );
 }
 
-function renderResume(data, projectsData) {
+function renderResume(data, projectsData, competencies = []) {
   if (!data || typeof data !== "object") {
     throw new Error("resume data must be an object");
   }
 
   var contact = data.contact || {};
+  var profile = competencies.length
+    ? "<h2>Executive Summary</h2>" +
+      '<p class="summary">' + renderHighlight(data.summary) + "</p>" +
+      '<h2>Core Competencies</h2><ul class="competencies">' +
+      competencies.map(function (item) {
+        return "<li><strong>" + escapeHtml(item.area) + "</strong> — " +
+          renderHighlight(item.details) + "</li>";
+      }).join("") + "</ul>"
+    : "";
   var experience = (data.experience || [])
     .map(function (job) {
       var dates = joinNonEmpty([job.start, job.end], " – ");
@@ -127,10 +136,11 @@ function renderResume(data, projectsData) {
     (data.headline
       ? '<p class="headline">' + escapeHtml(data.headline) + "</p>"
       : "") +
-    (data.summary
+    (data.summary && !profile
       ? '<p class="summary">' + escapeHtml(data.summary) + "</p>"
       : "") +
     (links.length ? '<div class="contact">' + links.join("") + "</div>" : "") +
+    profile +
     (experience ? "<h2>Experience</h2>" + experience : "") +
     (education ? "<h2>Education</h2>" + education : "") +
     (projects ? '<section class="print-only resume-projects"><h2>Projects</h2>' + projects + "</section>" : "") +
@@ -155,6 +165,7 @@ function projectTags(project) {
 }
 
 function renderResumeForPage(data, projectsData) {
+  var competencies = data.coreCompetencies || [];
   var onePageResume = {
     ...data,
     draft: false,
@@ -162,14 +173,16 @@ function renderResumeForPage(data, projectsData) {
     experience: (data.experience || []).map(function (job, index) {
       return {
         ...job,
-        highlights: job.onePageHighlights ?? (job.highlights || []).slice(0, index === 0 ? 5 : 1)
+        highlights: competencies.length
+          ? []
+          : job.onePageHighlights ?? (job.highlights || []).slice(0, index === 0 ? 5 : 1)
       };
     })
   };
 
   return (
     '<div class="resume-full">' + renderResume(data, projectsData) + "</div>" +
-    '<div class="resume-one-page" hidden>' + renderResume(onePageResume, projectsData) + "</div>"
+    '<div class="resume-one-page" hidden>' + renderResume(onePageResume, projectsData, competencies) + "</div>"
   );
 }
 

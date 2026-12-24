@@ -4,7 +4,29 @@
   "name": "Naveen Kandakumar",
   "headline": "Senior Software Engineer at Hyland",
   "summary": "Senior software engineer at Hyland Software with a background in C#, Python, .NET, and AWS. Previously interned on the CRM team at Frontier Internet and consulted for The Nielsen Company through Tata Consultancy Services.",
-  "onePageSummary": "Senior software engineer focused on enterprise integrations, REST APIs, and accounts payable automation using C#, .NET, Python, and AWS.",
+  "onePageSummary": "Senior software engineer with 14+ years at Hyland connecting OnBase to enterprise finance, HR, and insurance systems. Combines hands-on development in C# and .NET with team leadership and customer training. Currently building the AWS backend for Agentic AP for ERPs on Hyland’s [Content Innovation Cloud](https://www.hyland.com/en/platform).",
+  "coreCompetencies": [
+    {
+      "area": "AI and Accounts Payable automation",
+      "details": "Built an AI service that matches invoices to OnBase records and tools that predict general ledger codes for Workday and JD Edwards."
+    },
+    {
+      "area": "Cloud services and APIs",
+      "details": "Developed a REST service in Gosu to process Guidewire webhooks and update OnBase records. Simplified Hyland Cloud deployment to shorten approval and installation times."
+    },
+    {
+      "area": "Enterprise Integration",
+      "details": "Built a shared framework for SAP, Lawson, Workday, and JD Edwards integrations and helped deliver the [SAP SuccessFactors](https://www.hyland.com/en-GB/platform/integrations/enterprise-applications/sap-successfactors-integration) integration for the 2022 release."
+    },
+    {
+      "area": "Workflow and Messaging",
+      "details": "Led development of [Workflow XML Messaging](https://university.hyland.com/courses/e5136) to transform XML and query ERP systems. Coordinated development of a publish-subscribe message broker."
+    },
+    {
+      "area": "Technical Leadership",
+      "details": "Managed a team building a multi-tenant service for vendor integrations, trained customers at CommunityLIVE and TechQuest, and mentored students at Case Western Reserve University."
+    }
+  ],
   "contact": {
     "website": "https://naveenk.dev",
     "linkedin": "https://www.linkedin.com/in/naveenkandakumar/",
@@ -18,14 +40,6 @@
       "location": "Westlake, Ohio",
       "start": "August 2012",
       "end": "Present",
-      "onePageHighlights": [
-        "Developing a multi-tenant C# and AWS connector for Agentic AP for Workday that processes webhooks and updates OnBase records.",
-        "Built AI-powered invoice matching and general ledger code prediction tools for OnBase integrations with Workday and JD Edwards.",
-        "Built a Gosu REST service to handle Guidewire webhooks and update OnBase as part of the PolicyCenter integration.",
-        "Led development of [Workflow XML Messaging](https://university.hyland.com/courses/e5136) to transform XML, query external ERP systems, and update OnBase records.",
-        "Managed a team that built a multi-tenant REST service to process vendor webhooks and route video links and mapped objects to OnBase.",
-        "Helped deliver the OnBase integration with [SAP SuccessFactors](https://www.hyland.com/en-GB/platform/integrations/enterprise-applications/sap-successfactors-integration) for the 2022 release."
-      ],
       "highlights": [
         "Developing the backend for Agentic AP for Workday on Hyland’s [Content Innovation Cloud (CIC)](https://www.hyland.com/en/resources/downloads/hyland-content-innovation-cloud-overview) with developers and product managers. The multi-tenant REST connector uses C# and AWS services to process Workday webhooks and update OnBase records. Teammates built the interface for customers’ accounts payable teams.",
         "Built tools that integrate OnBase with Workday and JD Edwards to predict [General Ledger (GL) codes](https://www.hyland.com/en/resources/articles/hyland-agentic-gl-coding) automatically. The tools were designed to help customers’ accounts payable teams spend less time selecting codes manually.",
@@ -50,9 +64,6 @@
       "location": "Rochester, New York",
       "start": "June 2011",
       "end": "August 2011",
-      "onePageHighlights": [
-        "Improved CRM workflows in JSP and built a Java Swing tool backed by Oracle 10g to track team assignments."
-      ],
       "highlights": [
         "Collaborated with a four-person team to maintain and upgrade Frontier’s customer-relationship management application built with JSPs and HTML.",
         "Implemented UI and workflow updates that improved how support staff viewed and updated customer records in the CRM.",
@@ -66,9 +77,6 @@
       "location": "Chennai, Tamil Nadu, India",
       "start": "December 2009",
       "end": "August 2010",
-      "onePageHighlights": [
-        "Built J2EE reporting applications and role-based content access for The Nielsen Company’s Vignette portal."
-      ],
       "highlights": [
         "Worked as a TCS consultant assigned to The Nielsen Company on portal and reporting solutions.",
         "Developed J2EE web applications that generated e-reports for Nielsen stakeholders.",
