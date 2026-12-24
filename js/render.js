@@ -22,7 +22,16 @@ function draftBanner(data) {
   );
 }
 
-function renderResume(data) {
+var resumeWebLink = '<a target="_blank" rel="noopener noreferrer" href="';
+
+function renderHighlight(item) {
+  return escapeHtml(item).replace(
+    /\[([^\]\n]+)\]\((https:\/\/[^\s()]+)\)/g,
+    resumeWebLink + '$2">$1</a>'
+  );
+}
+
+function renderResume(data, projectsData) {
   if (!data || typeof data !== "object") {
     throw new Error("resume data must be an object");
   }
@@ -33,7 +42,7 @@ function renderResume(data) {
       var dates = joinNonEmpty([job.start, job.end], " – ");
       var highlights = (job.highlights || [])
         .map(function (item) {
-          return "<li>" + escapeHtml(item) + "</li>";
+          return "<li>" + renderHighlight(item) + "</li>";
         })
         .join("");
       return (
@@ -69,6 +78,12 @@ function renderResume(data) {
     })
     .join("");
 
+  var projects = (projectsData?.projects || [])
+    .map(function (project) {
+      return projectCard(project);
+    })
+    .join("");
+
   var skills = (data.skills || [])
     .map(function (skill) {
       return "<li>" + escapeHtml(skill) + "</li>";
@@ -78,29 +93,26 @@ function renderResume(data) {
   var links = [];
   if (contact.website) {
     links.push(
-      '<a href="' +
+      resumeWebLink +
         escapeHtml(contact.website) +
-        '"><span class="screen-only">' +
+        '">' +
         escapeHtml(contact.website.replace(/^https?:\/\//, "")) +
-        '</span><span class="print-only">Website: ' +
-        escapeHtml(contact.website) +
-        "</span></a>"
+        "</a>"
     );
   }
   if (contact.linkedin) {
     links.push(
-      '<a href="' +
-        escapeHtml(contact.linkedin) +
-        '" data-print="' +
+      resumeWebLink +
         escapeHtml(contact.linkedin) +
         '">LinkedIn</a>'
     );
   }
+  if (typeof contact.github === "string" && /^https:\/\//.test(contact.github)) {
+    links.push(resumeWebLink + escapeHtml(contact.github) + '">GitHub</a>');
+  }
   if (contact.email) {
     links.push(
       '<a href="mailto:' +
-        escapeHtml(contact.email) +
-        '" data-print="' +
         escapeHtml(contact.email) +
         '">Email</a>'
     );
@@ -121,6 +133,7 @@ function renderResume(data) {
     (links.length ? '<div class="contact">' + links.join("") + "</div>" : "") +
     (experience ? "<h2>Experience</h2>" + experience : "") +
     (education ? "<h2>Education</h2>" + education : "") +
+    (projects ? '<section class="print-only resume-projects"><h2>Projects</h2>' + projects + "</section>" : "") +
     (skills ? '<h2>Skills</h2><ul class="skills">' + skills + "</ul>" : "") +
     "</article>"
   );
@@ -138,6 +151,25 @@ function projectTags(project) {
       })
       .join("") +
     "</ul>"
+  );
+}
+
+function renderResumeForPage(data, projectsData) {
+  var onePageResume = {
+    ...data,
+    draft: false,
+    summary: data.onePageSummary ?? data.summary,
+    experience: (data.experience || []).map(function (job, index) {
+      return {
+        ...job,
+        highlights: job.onePageHighlights ?? (job.highlights || []).slice(0, index === 0 ? 5 : 1)
+      };
+    })
+  };
+
+  return (
+    '<div class="resume-full">' + renderResume(data, projectsData) + "</div>" +
+    '<div class="resume-one-page" hidden>' + renderResume(onePageResume, projectsData) + "</div>"
   );
 }
 
@@ -401,8 +433,14 @@ function contentUrls(fileName, options) {
     async renderResumePage(root) {
       try {
         var draftView = isDraftView(window.location.pathname, window.location.search);
-        var data = await fetchFirst(contentUrls("resume.json", { draftView: draftView }));
-        root.innerHTML = renderResume(data);
+        var [data, projects] = await Promise.all([
+          fetchFirst(contentUrls("resume.json", { draftView: draftView })),
+          fetchFirst(contentUrls("projects.json", { draftView: draftView })).catch(function (error) {
+            console.error(error);
+            return null;
+          })
+        ]);
+        root.innerHTML = renderResumeForPage(data, projects);
       } catch (error) {
         showError(root, "Could not load resume.json.");
         console.error(error);

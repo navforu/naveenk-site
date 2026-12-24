@@ -1,25 +1,47 @@
 {
-  "draft": true,
-  "draftNote": "Draft assembled from public LinkedIn. ",
+  "draft": false,
   "source": "https://www.linkedin.com/in/naveenkandakumar",
   "name": "Naveen Kandakumar",
-  "headline": "Senior Software Developer at Hyland",
-  "summary": "Senior software developer with a background in C#, Python, .NET, AWS. Experience includes Hyland Software, a CRM internship at Frontier Internet, and consulting for The Nielsen Company through Tata Consultancy Services.",
+  "headline": "Senior Software Engineer at Hyland",
+  "summary": "Senior software engineer at Hyland Software with a background in C#, Python, .NET, and AWS. Previously interned on the CRM team at Frontier Internet and consulted for The Nielsen Company through Tata Consultancy Services.",
+  "onePageSummary": "Senior software engineer focused on enterprise integrations, REST APIs, and accounts payable automation using C#, .NET, Python, and AWS.",
   "contact": {
     "website": "https://naveenk.dev",
-    "linkedin": "https://www.linkedin.com/in/naveenkandakumar",
+    "linkedin": "https://www.linkedin.com/in/naveenkandakumar/",
+    "github": "https://github.com/navforu",
     "email": "hello@naveenk.dev"
   },
   "experience": [
     {
-      "title": "Software Developer",
+      "title": "Senior Software Engineer",
       "company": "Hyland Software",
       "location": "Westlake, Ohio",
       "start": "August 2012",
       "end": "Present",
+      "onePageHighlights": [
+        "Developing a multi-tenant C# and AWS connector for Agentic AP for Workday that processes webhooks and updates OnBase records.",
+        "Built AI-powered invoice matching and general ledger code prediction tools for OnBase integrations with Workday and JD Edwards.",
+        "Built a Gosu REST service to handle Guidewire webhooks and update OnBase as part of the PolicyCenter integration.",
+        "Led development of [Workflow XML Messaging](https://university.hyland.com/courses/e5136) to transform XML, query external ERP systems, and update OnBase records.",
+        "Managed a team that built a multi-tenant REST service to process vendor webhooks and route video links and mapped objects to OnBase.",
+        "Helped deliver the OnBase integration with [SAP SuccessFactors](https://www.hyland.com/en-GB/platform/integrations/enterprise-applications/sap-successfactors-integration) for the 2022 release."
+      ],
       "highlights": [
-        "Currently working on a Content Innovation Cloud (CIC) connector to integrate Workday with the CIC platform.",
-        "Works on enterprise application integration at Hyland Software, a software company focused on healthcare and document management solutions."
+        "Developing the backend for Agentic AP for Workday on Hyland’s [Content Innovation Cloud (CIC)](https://www.hyland.com/en/platform) with developers and product managers. The multi-tenant REST connector uses C# and AWS services to process Workday webhooks and update OnBase records. Teammates built the interface for customers’ accounts payable teams.",
+        "Built tools that integrate OnBase with Workday and JD Edwards to predict general ledger (GL) codes automatically. The tools were designed to help customers’ accounts payable teams spend less time selecting codes manually.",
+        "Built an AI-powered service that matches invoices to OnBase records using customer and vendor IDs, reducing the need for manual matching. The Workday and JD Edwards teams use the framework to integrate with OnBase and automate accounts payable workflows.",
+        "Helped integrate Guidewire PolicyCenter with Hyland’s OnBase platform to support insurance policy management and integrations with ClaimsCenter and BillingCenter. Built a REST service in Gosu that receives webhook notifications from Guidewire and updates OnBase records.",
+        "Led development of Hyland Integration Services’ [Workflow XML Messaging](https://university.hyland.com/courses/e5136), which transforms XML data, queries external ERP systems, and updates OnBase records through [OnBase Workflow](https://www.onbase.com/en/product/platform-capabilities/business-process-management-bpm/workflow).",
+        "Taught customers how to use Hyland Integration Services at [CommunityLIVE](https://www.communitylive.com/) and [TechQuest](https://blog.hyland.com/training/techquest-2019-invest-in-your-skills-and-maximize-your-organizations-hyland-investment/) and mentored students in Case Western Reserve University’s [CWRUcible](https://case.edu/think/fall2017/app-for-that.html#.XacaF-hKiIi) program.",
+        "Managed a team that built a multi-tenant REST service to receive vendor webhooks and send video links and mapped objects to OnBase for processing.",
+        "Built a configuration interface for selecting OnBase objects and saving reusable JSON templates for mapping and validation. Wrote OpenAPI specifications for other teams.",
+        "Helped deliver the OnBase integration with [SAP SuccessFactors](https://www.hyland.com/en-GB/platform/integrations/enterprise-applications/sap-successfactors-integration) for the 2022 release by accelerating development of its backend-for-frontend microservice.",
+        "Simplified deployment to Hyland Cloud, reducing the time customers waited for approval and installation.",
+        "Worked on a proof of concept to replace Hyland’s [Brainware](https://www.hyland.com/en-GB/platform/product-suite/brainware-global) AI engine with cloud services and helped plan a standalone REST service for the [Line of Business (LOB) Broker](https://www.bus.umich.edu/kresgepublic/journals/gartner/research/114900/114913/114913.html).",
+        "Coordinated development of a publish-subscribe Message Broker that uses XSLT and XML schemas to send OnBase objects to external ERP systems.",
+        "Built the [LOB Broker](https://www.onbase.com/en/product/core-platform-strengths/integrations/enterprise-applications) framework with two teammates to support purchasing, accounts payable, and general ledger integrations with SAP, Lawson, Workday, and JD Edwards.",
+        "Released [Web Services Publishing](https://www.onbase.com/en/product/core-platform-strengths/integrations/any-application), a point-and-click tool for configuring OnBase integrations on IIS that reduced reliance on BizTalk.",
+        "Developed a BizTalk adapter to create, retrieve, update, and delete OnBase records and extended the Lawson adapter to support federated authentication."
       ]
     },
     {
@@ -28,6 +50,9 @@
       "location": "Rochester, New York",
       "start": "June 2011",
       "end": "August 2011",
+      "onePageHighlights": [
+        "Improved CRM workflows in JSP and built a Java Swing tool backed by Oracle 10g to track team assignments."
+      ],
       "highlights": [
         "Collaborated with a four-person team to maintain and upgrade Frontier’s customer-relationship management application built with JSPs and HTML.",
         "Implemented UI and workflow updates that improved how support staff viewed and updated customer records in the CRM.",
@@ -41,6 +66,9 @@
       "location": "Chennai, Tamil Nadu, India",
       "start": "December 2009",
       "end": "August 2010",
+      "onePageHighlights": [
+        "Built J2EE reporting applications and role-based content access for The Nielsen Company’s Vignette portal."
+      ],
       "highlights": [
         "Worked as a TCS consultant assigned to The Nielsen Company on portal and reporting solutions.",
         "Developed J2EE web applications that generated e-reports for Nielsen stakeholders.",
