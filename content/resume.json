@@ -94,7 +94,6 @@
   ],
   "skills": [
     "C#",
-    ".NET",
     "SQL Server",
     "HTML",
     "CRM",
@@ -104,12 +103,9 @@
     "REST",
     "SOAP",
     "WCF",
-    "Windows Forms",
     "MVVM",
     "MVC",
-    "Entity Framework",
     "Docker",
-    "Kubernetes",
     "AWS",
     "Amazon S3",
     "AWS Lambda",
@@ -117,9 +113,8 @@
     "Claude Code",
     "Codex",
     "GitHub",
-    "Bitbucket",
+    "Atlassian Suite",
     "Jenkins",
-    "Azure DevOps",
     "GitHub Actions",
     "Python"
   ]
